@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  cryptosignals:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SYMBOLS=BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT,DOGEUSDT,ADAUSDT,LINKUSDT,AVAXUSDT,LTCUSDT
+      - DB_PATH=/app/signals.db
+    volumes:
+      - ./signals.db:/app/signals.db:ro  # persist signals across restarts
